@@ -9,15 +9,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
 }
 
-/**
- * The roster is dashboard-editable (`getTeamMembers` reads Payload's
- * `team-members` collection live) — force per-request rendering so an edit
- * saved in the admin appears immediately instead of waiting for the next
- * build's static HTML to be regenerated. `/media` needs no such override:
- * its use of `searchParams` already makes it dynamic by default.
- */
-export const dynamic = 'force-dynamic'
-
 export async function generateMetadata({
   params,
 }: {

@@ -98,10 +98,11 @@ async function getPayloadInstance() {
  * the team bios synced on 2026-08-28 could be correct in Postgres and
  * absent from the page after a successful deploy.
  *
- * Five minutes keeps saves feeling immediate (the tag still busts them at
- * once) while guaranteeing every other write path self-heals.
+ * An hourly backstop picks up changes from scripts while avoiding frequent
+ * regeneration of public pages that share these CMS reads. Dashboard
+ * saves still invalidate affected pages through their cache tags.
  */
-const CACHE_REVALIDATE_SECONDS = 300
+const CACHE_REVALIDATE_SECONDS = 3600
 
 function cachedPayloadRead<T>(tag: string, keyParts: string[], fn: () => Promise<T>): Promise<T> {
   return unstable_cache(fn, [tag, ...keyParts], { tags: [tag], revalidate: CACHE_REVALIDATE_SECONDS })()
