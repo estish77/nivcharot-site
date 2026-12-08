@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { knessetPaper, legalCases } from '@/content/legal-cases'
+import { agudatYisraelDistrictJudgmentUrl, knessetPaper, legalCases } from '@/content/legal-cases'
 import { t, type Locale, type Localized } from '@/lib/i18n'
 
 type DocumentExcerpt = {
@@ -182,6 +182,10 @@ export function LegalHistory({ locale }: { locale: Locale }) {
       nextEvent: {
         he: 'ב־29 באוקטובר הכריע בית המשפט המחוזי בתל אביב–יפו בתביעה נגד אגודת ישראל. השופטת רחל ברקאי קבעה שהמפלגה הפרה את תקנונה ואת סעיף 14 לחוק המפלגות כאשר לא יצרה את התנאים לעריכת מפקד. היא הקציבה למפלגה 12 חודשים מיום פסק הדין להקמת התשתית הנדרשת. ההכרעה משאירה למוסדות המפלגה את ההחלטה בכל בקשת חברות.',
         en: 'On 29 October the Tel Aviv–Jaffa District Court ruled on the claim against Agudat Yisrael. Judge Rachel Barkai found that by failing to establish the conditions for a membership drive, the party had breached its charter and section 14 of the Parties Law. She gave it 12 months from judgment to put that process in place. The party’s institutions retained responsibility for individual decisions.',
+      },
+      link: {
+        href: agudatYisraelDistrictJudgmentUrl,
+        label: { he: 'לקריאת פסק הדין בעניין אגודת ישראל', en: 'Read the Agudat Yisrael judgment (Hebrew)' },
       },
     },
   ]

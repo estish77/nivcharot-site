@@ -5,7 +5,7 @@ import { unstable_cache } from 'next/cache'
 import type { NavLink } from '@/components/ui'
 import { goalSection, heroContent, pillarCards, statTiles } from '@/content/home'
 import { aboutContent } from '@/content/about'
-import { storyContent, timelineMilestones, type TimelineMilestone } from '@/content/story'
+import { agudatYisraelRulingMilestone, storyContent, timelineMilestones, type TimelineMilestone } from '@/content/story'
 import { activismFaqs, activismHero, activismHalachaSection } from '@/content/activism'
 import { halachaHero } from '@/content/halacha'
 import { mishpatFallbackBody, mishpatHero } from '@/content/mishpat'
@@ -936,7 +936,7 @@ export async function getTeamMembers(): Promise<TeamMember[]> {
  * mapping bug introduced here.
  */
 export async function getStoryTimeline(): Promise<TimelineMilestone[]> {
-  const fallback = timelineMilestones
+  const fallback = [agudatYisraelRulingMilestone, ...timelineMilestones]
   const payload = await getPayloadInstance()
   if (!payload) return fallback
 
@@ -946,7 +946,7 @@ export async function getStoryTimeline(): Promise<TimelineMilestone[]> {
     )
     if (!res.docs.length) return fallback
 
-    return res.docs.map((doc, i) => {
+    const milestones = res.docs.map((doc, i) => {
       const d = doc as unknown as Record<string, unknown>
       const year = typeof d.year === 'string' ? d.year : ''
       const rawArticles = Array.isArray(d.externalArticles) ? (d.externalArticles as Record<string, unknown>[]) : []
@@ -977,6 +977,12 @@ export async function getStoryTimeline(): Promise<TimelineMilestone[]> {
         externalArticles: externalArticles.length ? externalArticles : undefined,
       }
     })
+    const rulingSource = agudatYisraelRulingMilestone.externalArticles?.[0]?.url
+    const hasRuling = milestones.some((milestone) =>
+      milestone.title.he === agudatYisraelRulingMilestone.title.he ||
+      milestone.externalArticles?.some((article) => article.url === rulingSource),
+    )
+    return hasRuling ? milestones : [agudatYisraelRulingMilestone, ...milestones]
   } catch {
     return fallback
   }

@@ -5,6 +5,7 @@ export const legalLead = {
   he: 'מה קורה כשאישה חרדית מבקשת להתפקד למפלגה? מהמחאה ב־2012, דרך בג״ץ אגודת ישראל וההתפקדות שיזמה נבחרות ב־2021, ועד לפסקי הדין בש״ס ובאגודת ישראל.',
   en: 'What happens when a Haredi woman applies to join a political party? Follow the campaign from the 2012 protest through the High Court petition, the 2021 Nivcharot membership drive and the district court judgments.',
 }
+export const agudatYisraelDistrictJudgmentUrl = 'https://psikan.com/rulings/district-1030dd5c454a2b02-%D7%AA%D7%90-7322-08-22'
 export const knessetPaper = 'https://fs.knesset.gov.il/25/Committees/25_cs_bg_1839151.pdf'
 
 type LegalCase = {
@@ -39,7 +40,7 @@ export const legalCases: LegalCase[] = [
           he: 'לאחר שנשים ביקשו להצטרף, הן פנו עם נבחרות לבית המשפט המחוזי בתל אביב–יפו. ב־29 באוקטובר 2026 קיבלה השופטת רחל ברקאי את התביעה בחלקה. היא קבעה שהמפלגה הפרה את תקנונה ואת סעיף 14 לחוק המפלגות, והורתה לה ליצור בתוך 12 חודשים את התנאים הדרושים לעריכת מפקד חברים. ההחלטה על כל בקשת חברות נשארה בידי מוסדות המפלגה.',
           en: 'Women who had applied to join brought their case to the Tel Aviv–Jaffa District Court with Nivcharot. On 29 October 2026 Judge Rachel Barkai partly upheld the claim. She found that the party had breached its charter and section 14 of the Parties Law and ordered it to establish the conditions for a membership drive within 12 months. Individual applications remained for the party’s institutions to decide.',
         },
-        source: { label: { he: 'פסק הדין המחוזי, 29.10.2026', en: 'District Court judgment, 29 October 2026 (Hebrew)' }, url: 'https://psikan.com/rulings/district-1030dd5c454a2b02-%D7%AA%D7%90-7322-08-22' },
+        source: { label: { he: 'פסק הדין המחוזי, 29.10.2026', en: 'District Court judgment, 29 October 2026 (Hebrew)' }, url: agudatYisraelDistrictJudgmentUrl },
       },
     ],
   },
