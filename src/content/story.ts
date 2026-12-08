@@ -1,3 +1,4 @@
+import { agudatYisraelDistrictJudgmentUrl } from '@/content/legal-cases'
 import type { Localized } from '@/lib/i18n'
 
 /**
@@ -34,6 +35,25 @@ export type TimelineMilestone = {
    * Rendered as a small "as covered by" row under the milestone body.
    */
   externalArticles?: TimelineExternalArticle[]
+}
+
+export const agudatYisraelRulingMilestone: TimelineMilestone = {
+  id: '2026-agudat-yisrael-ruling',
+  year: { he: '2026', en: '2026' },
+  title: {
+    he: 'פסק הדין בעניין החברות באגודת ישראל',
+    en: 'Court ruling on membership in Agudat Yisrael',
+  },
+  body: {
+    he: 'באוקטובר 2026 קיבל בית המשפט המחוזי בתל אביב–יפו בחלקה את התביעה של שלוש נשים חרדיות ועמותת נבחרות. השופטת רחל ברקאי קבעה שאגודת ישראל הפרה את תקנונה ואת סעיף 14 לחוק המפלגות, והורתה לה להקים בתוך 12 חודשים את התשתית הנדרשת לקיום מפקד חברים. ההכרעה בבקשות החברות של התובעות נותרה בידי מוסדות המפלגה.',
+    en: 'In October 2026, the Tel Aviv–Jaffa District Court partly upheld the claim brought by three Haredi women and Nivcharot. Judge Rachel Barkai found that Agudat Yisrael had breached its charter and section 14 of the Parties Law. She ordered the party to put the conditions for a membership drive in place within 12 months. Decisions on the claimants’ individual applications remained with the party’s institutions.',
+  },
+  visible: { he: true, en: true },
+  externalArticles: [{
+    label: { he: 'לקריאת פסק הדין המחוזי', en: 'Read the District Court judgment (Hebrew)' },
+    outlet: 'Psikan',
+    url: agudatYisraelDistrictJudgmentUrl,
+  }],
 }
 
 /**
