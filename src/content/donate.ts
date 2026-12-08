@@ -201,9 +201,14 @@ export const transparencyItems: TransparencyItem[] = [
  * qualify is what makes the primary action readable at a glance.
  */
 export const givingText = {
-  chooseAmountLabel: { he: 'בחירת סכום חודשי', en: 'Choose a monthly amount' } satisfies Localized,
+  chooseAmountLabel: { he: 'בחרו סכום לתרומה חודשית', en: 'Choose a monthly donation amount' } satisfies Localized,
+  directLinkIntro: {
+    he: 'לחצו על הסכום הרצוי כדי לפתוח את טופס התרומה המאובטח של מורנינג.',
+    en: 'Select an amount to open its secure donation form on Morning.',
+  } satisfies Localized,
   perMonth: { he: '₪ לחודש', en: 'NIS / month' } satisfies Localized,
-  standingOrderCta: { he: 'לפתיחת הוראת קבע', en: 'Set up a standing order' } satisfies Localized,
+  amountLinkLabel: { he: 'לתרומה', en: 'Donate' } satisfies Localized,
+  opensNewTab: { he: '(נפתח בלשונית חדשה)', en: '(opens in a new tab)' } satisfies Localized,
   finePrint: {
     he: 'אפשר לבטל בכל רגע · הקבלה נשלחת אוטומטית למייל · החזר מס לפי סעיף 46',
     en: 'Cancel anytime · The receipt is emailed automatically · Tax-deductible under Section 46',
