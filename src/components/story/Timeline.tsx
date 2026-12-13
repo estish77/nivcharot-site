@@ -5,6 +5,7 @@ import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type V
 
 import { useReducedMotion } from '@/lib/useReducedMotion'
 
+import { TrackedLink } from '@/components/TrackedLink'
 import { cn } from '@/components/ui'
 import { t, type Locale } from '@/lib/i18n'
 import type { TimelineMilestone } from '@/content/story'
@@ -208,6 +209,20 @@ function TimelineRow({ item, locale, active }: { item: TimelineMilestone; locale
           </motion.h3>
         )}
         <p className="m-0 max-w-[660px] text-[15px] leading-[1.65] text-neutral-800">{t(locale, item.body)}</p>
+        {/* The lobby milestone has a numeric ID in Payload and a slug in the static timeline. */}
+        {item.year.he === '2020/23' && (
+          <TrackedLink
+            href={`/${locale}/knesset`}
+            locale={locale}
+            event="story_knesset_click"
+            className="mt-2 inline-block text-[15px] font-bold text-accent-700 underline underline-offset-4 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {t(locale, {
+              he: 'לפעילות נבחרות בכנסת ולניירות העמדה',
+              en: 'Explore our Knesset work and position papers',
+            })}
+          </TrackedLink>
+        )}
         {item.externalArticles && item.externalArticles.length > 0 ? (
           <div className="mt-2.5 flex min-w-0 flex-wrap gap-x-4 gap-y-1.5">
             {item.externalArticles.map((article) => (
