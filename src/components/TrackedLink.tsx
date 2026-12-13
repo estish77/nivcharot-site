@@ -7,7 +7,12 @@ import type { Locale } from '@/lib/i18n'
 type Props = {
   href: string
   locale: Locale
-  event: 'program_interest_click' | 'archive_activity_click' | 'transparency_link_click'
+  event:
+    | 'program_interest_click'
+    | 'archive_activity_click'
+    | 'transparency_link_click'
+    | 'podcast_archive_click'
+    | 'story_knesset_click'
   children: ReactNode
   className?: string
 }

@@ -412,6 +412,8 @@ export const podcastText = {
   ctaYoutube: { he: 'יוטיוב', en: 'YouTube' } satisfies Localized,
   ctaSpotify: { he: 'ספוטיפיי', en: 'Spotify' } satisfies Localized,
   ctaApple: { he: 'אפל פודקאסטס', en: 'Apple Podcasts' } satisfies Localized,
+  ctaArchive: { he: 'לכל פרקי חרדית מדוברת', en: 'All Haredit Meduberet episodes' } satisfies Localized,
+  archiveUrl: 'https://www.hareditmeduberet.com/magazine/episodes',
   youtubeShowUrl: PODCAST_YOUTUBE_CHANNEL_URL,
   spotifyShowUrl: `https://open.spotify.com/show/${PODCAST_SPOTIFY_SHOW_ID}`,
   appleShowUrl: APPLE_SHOW_URL,

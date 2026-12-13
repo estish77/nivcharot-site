@@ -1,3 +1,4 @@
+import { TrackedLink } from '@/components/TrackedLink'
 import { Button, Eyebrow, Reveal, Section } from '@/components/ui'
 import { getPodcastEpisodes, PODCAST_SPOTIFY_SHOW_ID, podcastText } from '@/content/podcast'
 import { getPodcastHeroContent } from '@/lib/cms'
@@ -81,6 +82,14 @@ export async function PodcastHeroSection({ locale }: { locale: Locale }) {
                 {t(locale, podcastText.ctaApple)}
               </Button>
             </div>
+            <TrackedLink
+              href={podcastText.archiveUrl}
+              locale={locale}
+              event="podcast_archive_click"
+              className="btn btn-primary mt-3 max-w-full px-[22px] py-3 text-center text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {t(locale, podcastText.ctaArchive)}
+            </TrackedLink>
             <PlatformLinksRow />
           </div>
 
