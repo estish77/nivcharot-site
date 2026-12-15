@@ -1,26 +1,8 @@
-/**
- * Typed fixture data for the Donate page (docs/Shop.dc.html).
- *
- * Shaped to mirror where this content will eventually live in Payload:
- * - `donateHero` mirrors the `donate` global's `hero` group
- *   (src/payload/fields/globalSections.ts: eyebrow/title/body).
- * - `donationLinks` and `bankDetails` mirror `site-settings.donation` /
- *   `site-settings.bank` (src/payload/globals/SiteSettings.ts) — duplicated
- *   here as a local fixture since that global isn't wired to the frontend
- *   yet. `bankDetails.branch`/`accountNumber` are NOT currently fields on
- *   `site-settings.bank` (it only has bankName/accountHolder/iban/swift) —
- *   docs/Shop.dc.html renders בנק/סניף/חשבון/על שם/IBAN/SWIFT, six rows, so
- *   two fields are missing from that global. Flagged for the schema agent.
- * - `transparencyItems` / `standingOrderOption` / `cardOption` /
- *   `bankOption` are page-specific content with no exact one-to-one global
- *   field (the generic `pillarCards`/`statTiles` shapes don't carry the
- *   CTA links or bank table this page needs), so they're modeled as plain
- *   typed fixtures instead of forced into a shape that doesn't fit.
- */
+/** Localized donation copy and fallbacks for the site settings. */
 
 import type { Locale, Localized } from '@/lib/i18n'
 
-/** Preset one-time/standing-order amounts in NIS, matching docs/Shop.dc.html's `amounts` state. */
+/** Preset standing-order amounts in NIS, matching docs/Shop.dc.html's `amounts` state. */
 export const donateAmounts = [18, 36, 54, 90, 180] as const
 export type DonateAmount = (typeof donateAmounts)[number]
 
@@ -51,12 +33,8 @@ export const donatePreferredAmount: DonateAmount = 90
 
 export const preferredAmountBadge: Localized = { he: 'מומלץ', en: 'Recommended' }
 
-export const donateHero: {
-  eyebrow: Localized
-  title: Localized
-  body: Localized
-  taxNote: Localized
-} = {
+// The CMS may still contain the original seeded copy. Preserve any custom edits.
+export const originalDonateHero = {
   eyebrow: { he: 'תומכים.ות בנבחרות', en: 'SUPPORT NIVCHAROT' },
   title: {
     he: 'השינוי הזה קורה בזכותך!',
@@ -66,44 +44,45 @@ export const donateHero: {
     he: 'נבחרות פועלת מכספי תרומות. תמיכה חודשית קבועה היא מה שמאפשר לנו לתכנן קדימה: הכשרת מנהיגות, פעילות משפטית, לובי בכנסת ועבודת שטח בקהילה.',
     en: 'Nivcharot runs on donations. Steady monthly support is what lets us plan ahead: leadership training, legal action, lobbying in the Knesset and fieldwork in the community.',
   },
+} as const
+
+export const donateHero: {
+  eyebrow: Localized
+  title: Localized
+  body: Localized
+  leadership: Localized
+  mission: Localized
+  podcast: Localized
+  taxNote: Localized
+} = {
+  eyebrow: { he: 'תרומה לנבחרות · תנועת נשים חרדיות', en: 'SUPPORT NIVCHAROT · A HAREDI WOMEN’S MOVEMENT' },
+  title: {
+    he: 'מי קובע איך נחיה כאן יחד?',
+    en: 'Who gets to shape our shared future?',
+  },
+  mission: {
+    he: 'אנחנו פועלות למען חברה שוויונית יותר, שבה גם מי שקולם כמעט לא נשמע שותפים לשיח ולהחלטות. כנשים חרדיות אנחנו מביאות מבט מבפנים לשאלות של זכויות, דת ומדינה שנוגעות לכולנו.',
+    en: 'At Nivcharot, we work for a more equal society where people whose voices are rarely heard can shape public debate and decisions. As Haredi women, we bring firsthand experience to questions of rights, religion and state that affect us all.',
+  },
+  leadership: {
+    he: 'לשם כך אנחנו בחזית המאמץ לבנות הנהגה חרדית אלטרנטיבית, משותפת ואחראית.',
+    en: 'To make that possible, Nivcharot is at the forefront of building an alternative model of Haredi leadership that is shared and responsible.',
+  },
+  body: {
+    he: 'בתרומתך אנחנו מכשירות מנהיגות בתוכנית ״הנבחרת״, מגישות לכנסת ניירות עמדה בנושאי רווחה ובריאות ופועלות בבתי המשפט למען ייצוג נשים במפלגות החרדיות.',
+    en: 'Your gift supports leadership training through HaNivcheret, position papers on welfare and health submitted to the Knesset, and legal advocacy for women’s representation in Haredi political parties.',
+  },
+  podcast: {
+    he: 'בפודקאסט ״חרדית מדוברת״ אסתי שושן מארחת קולות מתוך העולם החרדי ומחוצה לו לשיחות בגובה העיניים ובלי צנזורה על חינוך, אפליה ויחסי דת ומדינה.',
+    en: 'On our podcast Haredit Meduberet, Esty Shushan invites people from within and outside the Haredi community to speak candidly about education, discrimination and the relationship between religion and state.',
+  },
   taxNote: {
     he: 'כל תרומה מזכה בהחזר מס לפי סעיף 46.',
     en: 'Donations from Israel are tax-deductible under Section 46.',
   },
 }
 
-export type GivingOption = {
-  number: string
-  title: Localized
-  body: Localized
-}
-
-/** A giving option with no blurb — the bank card leads straight into its account table. */
-export type GivingOptionHeading = Omit<GivingOption, 'body'>
-
-export const standingOrderOption: GivingOption = {
-  number: '01',
-  title: { he: 'הוראת קבע חודשית', en: 'Monthly standing order' },
-  body: {
-    he: 'הדרך המשמעותית ביותר לתמוך. בוחרים סכום ומגדירים הוראת קבע מאובטחת דרך מורנינג. אפשר לבטל בכל רגע.',
-    en: 'The most meaningful way to support us. Pick an amount and set up a secure standing order through Morning. Cancel anytime.',
-  },
-}
-
-export const cardOption: GivingOption = {
-  number: '02',
-  title: { he: 'תרומה בכרטיס אשראי', en: 'Credit card' },
-  body: {
-    he: 'תרומה מאובטחת דרך מערכת הסליקה של מורנינג, חד־פעמית או חודשית. הקבלה נשלחת אוטומטית למייל.',
-    en: "A secure donation through Morning's payment system, one-time or monthly. The receipt is emailed automatically.",
-  },
-}
-
-export const bankOption: GivingOptionHeading = {
-  number: '03',
-  title: { he: 'העברה בנקאית', en: 'Bank transfer' },
-  // No blurb by request (2026-08-28): the account details below say it.
-}
+export const bankTitle: Localized = { he: 'העברה בנקאית', en: 'Bank transfer' }
 
 /**
  * Mirrors `site-settings.donation` (SiteSettings.ts).
@@ -118,7 +97,7 @@ export const donationLinks = {
   cardUrl: 'https://mrng.to/KPpOoC6rJ2',
 } as const
 
-/** Mirrors `site-settings.bank` (SiteSettings.ts) — see file header note on the two extra fields. */
+/** Mirrors `site-settings.bank` (SiteSettings.ts). */
 export const bankDetails: {
   bankName: Localized
   branch: string
@@ -190,58 +169,34 @@ export const transparencyItems: TransparencyItem[] = [
   },
 ]
 
-/**
- * Chrome for the 2026-08-27 redesign of this page (see `DonateGiving`).
- *
- * Every line below restates something the page already said rather than
- * introducing a new claim: "cancel anytime" comes from
- * `standingOrderOption.body`, the automatic receipt from `cardOption.body`
- * / `closingCta.note`, and the Section 46 deduction from
- * `donateHero.taxNote`. Collecting them under the one button they actually
- * qualify is what makes the primary action readable at a glance.
- */
 export const givingText = {
-  chooseAmountLabel: { he: 'בחרו סכום לתרומה חודשית', en: 'Choose a monthly donation amount' } satisfies Localized,
+  frequency: { he: 'איך תרצו לתרום?', en: 'How would you like to give?' },
+  monthly: { he: 'תרומה חודשית', en: 'Monthly donation' },
+  once: { he: 'תרומה חד־פעמית', en: 'One-time donation' },
+  chooseAmountLabel: { he: 'סכום חודשי בשקלים', en: 'Monthly amount in NIS' },
   directLinkIntro: {
     he: 'לחצו על הסכום הרצוי כדי לפתוח את טופס התרומה המאובטח של מורנינג.',
     en: 'Select an amount to open its secure donation form on Morning.',
   } satisfies Localized,
   perMonth: { he: '₪ לחודש', en: 'NIS / month' } satisfies Localized,
-  amountLinkLabel: { he: 'לתרומה', en: 'Donate' } satisfies Localized,
   opensNewTab: { he: '(נפתח בלשונית חדשה)', en: '(opens in a new tab)' } satisfies Localized,
-  finePrint: {
-    he: 'אפשר לבטל בכל רגע · הקבלה נשלחת אוטומטית למייל · החזר מס לפי סעיף 46',
-    en: 'Cancel anytime · The receipt is emailed automatically · Tax-deductible under Section 46',
-  } satisfies Localized,
-  otherWaysEyebrow: { he: 'לא מתאים הוראת קבע?', en: 'PREFER NOT TO COMMIT MONTHLY?' } satisfies Localized,
-  otherWaysHeading: { he: 'דרכים נוספות לתרום', en: 'Other ways to give' } satisfies Localized,
-  /*
-   * Split into three parts so "חד-פעמית" can be picked out in accent red
-   * (2026-08-28 brief). Same prefix/emphasis/suffix shape the About page's
-   * stats lead already uses for its dotted-underline phrase — the emphasis
-   * has to be its own element, and the surrounding words have to stay
-   * translatable as running text.
-   */
-  cardHighlightPrefix: { he: 'תרומה ', en: 'A ' } satisfies Localized,
-  cardHighlightEmphasis: { he: 'חד-פעמית', en: 'one-time' } satisfies Localized,
-  cardHighlightSuffix: {
-    he: ' בכרטיס אשראי, בלי התחייבות. הדרך המהירה ביותר.',
-    en: ' card donation, no commitment. The quickest way to give.',
-  } satisfies Localized,
-  cardCta: { he: 'לתרומה מאובטחת בכרטיס אשראי', en: 'Donate securely by card' } satisfies Localized,
-  /** Where to write for a receipt after a bank transfer (2026-08-27 brief). */
-  receiptLabel: { he: 'לקבלת קבלה, כתבו לנו:', en: 'For a receipt, write to us:' } satisfies Localized,
-} as const
-
-export const closingCta = {
-  note: {
-    he: 'הכפתור מוביל למערכת התרומות המאובטחת של מורנינג. הקבלה נשלחת אוטומטית למייל.',
-    en: "The button opens Morning's secure donation system. The receipt is emailed automatically.",
+  monthlyNote: {
+    he: 'הוראת קבע עוזרת לנו לתכנן את הפעילות מראש. אפשר לבטל בכל רגע.',
+    en: 'A monthly standing order helps us plan ahead. You can cancel anytime.',
   },
-  buttonLabel: { he: 'מצטרפים.ות עכשיו', en: 'Join now' },
+  cardNote: {
+    he: 'לתרומה חד־פעמית בכרטיס אשראי, בחרו את הסכום בטופס של מורנינג. אין התחייבות חודשית.',
+    en: 'Choose your one-time gift amount on Morning’s credit card form. There is no monthly commitment.',
+  },
+  cardCta: { he: 'לתרומה חד־פעמית בכרטיס אשראי', en: 'Make a one-time card donation' },
+  bankLink: { he: 'לפרטי העברה בנקאית', en: 'Bank transfer details' },
+  receiptLabel: { he: 'לקבלת קבלה, כתבו לנו:', en: 'For a receipt, write to us:' },
+  checkoutNote: {
+    he: 'הטופס המאובטח של מורנינג ייפתח בלשונית חדשה. הקבלה תישלח אוטומטית למייל.',
+    en: 'Morning’s secure form opens in a new tab. Your receipt will be emailed automatically.',
+  },
 } as const
 
-/** `"הוראת קבע של 54 ₪ בחודש"` / `"A standing order of 54 NIS a month"` — the closing banner's headline. */
-export function donationSummary(locale: Locale, amount: number): string {
-  return locale === 'he' ? `הוראת קבע של ${amount} ₪ בחודש` : `A standing order of ${amount} NIS a month`
+export function monthlyCta(locale: Locale, amount: DonateAmount): string {
+  return locale === 'he' ? `להוראת קבע של ${amount} ₪ בחודש` : `Set up a monthly gift of ${amount} NIS`
 }

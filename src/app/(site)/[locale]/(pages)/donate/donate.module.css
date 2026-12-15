@@ -1,0 +1,11 @@
+/* Keep the existing footer links inside narrow donation viewports. */
+@media (max-width: 365px) {
+  main:has(.intro) + footer {
+    padding-inline: 8px;
+  }
+
+  main:has(.intro) + footer > div > div:first-child {
+    max-width: 100%;
+    gap: 2px;
+  }
+}
